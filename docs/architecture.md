@@ -7,11 +7,19 @@
 ├── CLAUDE.md                 # Pointer → AGENTS.md
 ├── .github/
 │   └── copilot-instructions.md  # Pointer → AGENTS.md
+├── .devcontainer/            # Dev Container: isolated box for agents + code
+│   ├── devcontainer.json
+│   └── Dockerfile
+├── .claude/
+│   └── settings.json         # Claude Code permission allow/ask/deny lists
+├── Makefile                  # Dev-container convenience commands (no VS Code needed)
 ├── docs/                     # Modular docs referenced from AGENTS.md
 │   ├── agents.md
 │   ├── setup.md
 │   ├── conventions.md
 │   ├── architecture.md
+│   ├── security.md
+│   ├── containers.md
 │   └── decisions/            # Dated, immutable decision records (ADRs)
 │       ├── README.md         #   one-line index
 │       └── 0000-template.md
@@ -66,10 +74,10 @@ right directory" bugs.
 the real data comes from in `data/README.md` — a path on shared storage, a DOI,
 a download script — so the repo stays reproducible without shipping the bytes.
 
-## Deferred: containerisation / sandboxing
+## Running in a container
 
-Not set up yet (by choice). When you're ready to sandbox agentic coding, the
-main options are a **Dev Container** (`.devcontainer/` — isolates the agent's
-filesystem/network from your host, integrates with VS Code / Codespaces /
-Claude Code) or a plain **Dockerfile** for reproducibility. Ask and this can be
-scaffolded.
+A **Dev Container** (`.devcontainer/`) isolates agents and code from your host —
+the real security boundary that the permission allow-list ([security.md](security.md))
+sits on top of. It also doubles as a reproducible environment. Full workflow
+(VS Code, OpenCode/CLI agents, SSH, pointing `data/` at external files):
+[containers.md](containers.md).

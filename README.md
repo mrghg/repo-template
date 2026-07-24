@@ -13,6 +13,15 @@ uv run pre-commit install     # install git hooks (once per clone)
 Then rename the `src/project/` package (see
 [docs/architecture.md](docs/architecture.md)) and start working.
 
+To run an agent in an isolated container instead (recommended for agentic work):
+
+```bash
+make box                      # build & start the dev container
+make agent AGENT=opencode     # run your agent INSIDE the box
+```
+
+See [docs/containers.md](docs/containers.md) for VS Code, SSH, and data mounting.
+
 ## What's in the box
 
 - **[uv](https://docs.astral.sh/uv/)** — environment & dependency management.
@@ -24,6 +33,11 @@ Then rename the `src/project/` package (see
 - **[AGENTS.md](AGENTS.md)** — one canonical instruction file for any AI coding
   agent, with thin pointers (`CLAUDE.md`, Copilot) so switching agents is
   seamless. See [docs/agents.md](docs/agents.md).
+- **Dev Container** (`.devcontainer/`) — run agents/code in an isolated box so
+  they can't touch your host filesystem or secrets. See
+  [docs/containers.md](docs/containers.md).
+- **Agent permissions** (`.claude/settings.json`) + a portable security policy.
+  See [docs/security.md](docs/security.md).
 
 ## Layout
 
