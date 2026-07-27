@@ -50,8 +50,18 @@ docs). Full map: [docs/architecture.md](docs/architecture.md).
 1. Copy the folder (or use it as a GitHub template repo).
 2. Rename `src/project/` and update `pyproject.toml`.
 3. Edit `AGENTS.md` and `README.md` to describe the actual project.
-4. `uv sync && uv run pre-commit install`.
+4. Update `CITATION.cff` (title, authors, ORCID) and confirm the `LICENSE`
+   suits the project — check any institution/funder policy.
+5. `uv sync && uv run pre-commit install`.
 
 Optional extras not wired in by default (add when needed): pytest, GitHub
 Actions CI, static type checking, and containerisation/sandboxing — see notes in
 [docs/architecture.md](docs/architecture.md) and [docs/setup.md](docs/setup.md).
+
+## Contributing, citing, licensing
+
+- **Contributing:** see [CONTRIBUTING.md](CONTRIBUTING.md) (the human front door;
+  agents use [AGENTS.md](AGENTS.md)).
+- **Citing:** citation metadata is in [CITATION.cff](CITATION.cff) — GitHub shows
+  a "Cite this repository" button from it.
+- **License:** [Apache-2.0](LICENSE).

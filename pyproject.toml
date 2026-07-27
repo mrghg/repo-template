@@ -4,6 +4,11 @@ version = "0.1.0"
 description = "A scientific computing project."
 readme = "README.md"
 requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [
+    { name = "Matt Rigby" },
+]
 dependencies = [
     # Add runtime dependencies here, or use: uv add <package>
 ]
